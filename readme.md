@@ -3,16 +3,6 @@ End-to-end modern data pipeline using **PostgreSQL, Debezium, Kafka, and ClickHo
 ## Diagram
 ![Diagram](img/diag2.png)
 
-```mermaid
-flowchart LR
-    A[Faker CRUD] -->|Insert/Update/Delete| B[Postgres]
-    B -->|WAL Log| C[Debezium CDC]
-    C -->|Event Stream| D[Kafka]
-    D -->|Raw Ingestion| E[Bronze (Raw)]
-    E -->|Cleaning & Deduplication| F[Silver (Processed)]
-    F -->|Aggregation & KPI| G[Gold (Analytics)]
-    G -->|Dashboard| H[Metabase]
-```
 ---
 
 ## 📌 Overview
